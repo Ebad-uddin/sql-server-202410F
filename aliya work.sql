@@ -20,9 +20,9 @@
 	-- columnName datatype(characterLength) anyContraints .... 
 -- );
 
-create database ebaduddin;
+create database aptech_ebad;
 
-use ebaduddin;
+use aptech_ebad;
 
 -- base table
 create table person(
@@ -352,6 +352,85 @@ alter table faculty add assigned varchar(255);
 update faculty set assigned = '7' where id = 6;
 
 select f1.name, f2.name from faculty as f1 inner join faculty as f2 on f1.id = f2.assigned order by f2.name desc;
+
+-- self contained subquery
+-- co-related subquery
+
+select * from student;
+select * from faculty;
+
+ select max(salary) from employee where salary < (select max(salary) from employee); -- self contained
+ 
+ select count(s.name) from student as s where id in (select student_id from faculty as f where s.class = 'firstclass'); -- co-related
+
+ -- exists, not exists
+select * from employee;
+
+select * from employee where exists (select * from employee where salary > 300000);
+
+select * from employee where not exists (select * from employee where salary > 2300000);
+
+
+select * from employee;
+
+select salary from employee where id = 9;
+
+
+select * from employee as e where e.salary > ANY (select salary from employee where id = 9 OR id = 3);
+select * from employee as e where e.salary > ALL (select salary from employee where id = 9 OR id = 3);
+
+select city, count(city) from employee group by city;
+
+select city, count(city) as [employee's count], salary, gender from employee where gender = 'female' group by city, salary, gender having salary > '180000';
+
+
+-- scalar functions without parameters
+alter function getName()
+returns varchar(255)
+as
+begin 
+
+return 'Fatima BAno';
+
+end
+Create function getAge()
+returns varchar(255)
+as
+begin 
+
+return '12';
+
+end
+
+select dbo.getName() as Full_Name;
+select dbo.getAge() as Age;
+
+-- with parameters
+
+create function getInfo(@name varchar(255), @age varchar(255))
+returns varchar(255)
+as
+begin
+return concat(@name, @age);
+end
+
+select dbo.getInfo('Ebad uddin', '22');
+select dbo.getInfo('FAtima', ' 2');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
